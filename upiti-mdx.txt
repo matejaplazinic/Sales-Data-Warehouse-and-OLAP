@@ -1,0 +1,30 @@
+1.SELECT
+  [Measures].[IznosProdatih] ON COLUMNS,
+  CROSSJOIN([Kategorija].[Naziv].Members,
+	[Vreme].[Godina].Members) ON ROWS
+FROM [Prodaja]
+
+
+2.SELECT
+  {[Measures].[BrojProdatih]} ON COLUMNS,
+  [MestoProdavca].[Naziv].Members ON ROWS
+FROM [Prodaja]
+
+3.SELECT
+  {[Measures].[BrojOcena]} ON COLUMNS,
+  [Vreme].[Mesec].Members ON ROWS
+FROM [Recenzija]
+
+4.SELECT
+  {[Measures].[ProsekOcena]} ON COLUMNS,
+  NON EMPTY 
+    CrossJoin(
+      [Artikal].[Kategorija].Members,
+      [MestoProdavca].[Naziv].Members
+    ) ON ROWS
+FROM [Recenzija]
+
+5.SELECT
+  {[Measures].[MaksOcena],[Measures].[MinOcena]} ON COLUMNS,
+  [Korisnik].[IdKor].Members ON ROWS
+FROM [Recenzija]

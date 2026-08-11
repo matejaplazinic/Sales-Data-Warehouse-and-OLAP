@@ -1,0 +1,114 @@
+<Schema name="Schema">
+  <Dimension type="StandardDimension" visible="true" highCardinality="false" name="Kategorija">
+    <Hierarchy name="New Hierarchy 0" visible="true" hasAll="true" primaryKey="IdKat">
+      <Table name="kategorija">
+      </Table>
+      <Level name="Naziv" visible="true" table="kategorija" column="Naziv" nameColumn="Naziv" type="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+      </Level>
+    </Hierarchy>
+  </Dimension>
+  <Dimension type="StandardDimension" visible="true" highCardinality="false" name="Vreme">
+    <Hierarchy name="New Hierarchy 0" visible="true" hasAll="true" primaryKey="IdVre">
+      <Table name="vreme">
+      </Table>
+      <Level name="Godina" visible="true" table="vreme" column="Godina" nameColumn="Godina" type="Integer" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+      </Level>
+      <Level name="Mesec" visible="true" table="vreme" column="Mesec" nameColumn="Mesec" type="Integer" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+      </Level>
+    </Hierarchy>
+  </Dimension>
+  <Dimension type="StandardDimension" visible="true" highCardinality="false" name="Pol">
+    <Hierarchy name="New Hierarchy 0" visible="true" hasAll="true" primaryKey="IdPol">
+      <Table name="pol">
+      </Table>
+      <Level name="Pol" visible="true" table="pol" column="Oznaka" nameColumn="Oznaka" type="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+      </Level>
+    </Hierarchy>
+  </Dimension>
+  <Dimension type="StandardDimension" visible="true" highCardinality="false" name="Uzrast">
+    <Hierarchy name="New Hierarchy 0" visible="true" hasAll="true" primaryKey="IdUzr">
+      <Table name="uzrast">
+      </Table>
+      <Level name="Godiste" visible="true" table="uzrast" column="Godiste" nameColumn="Godiste" type="Numeric" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+      </Level>
+    </Hierarchy>
+  </Dimension>
+  <Dimension type="StandardDimension" visible="true" highCardinality="false" name="MestoKupca">
+    <Hierarchy name="New Hierarchy 0" visible="true" hasAll="true" primaryKey="IdMesK">
+      <Table name="mestokupca">
+      </Table>
+      <Level name="Naziv" visible="true" table="mestokupca" column="Naziv" nameColumn="Naziv" type="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+      </Level>
+    </Hierarchy>
+  </Dimension>
+  <Dimension type="StandardDimension" visible="true" highCardinality="false" name="MestoProdavca">
+    <Hierarchy name="New Hierarchy 0" visible="true" hasAll="true" primaryKey="IdMesP">
+      <Table name="mestoprodavca">
+      </Table>
+      <Level name="Naziv" visible="true" table="mestoprodavca" column="Naziv" nameColumn="Naziv" type="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+      </Level>
+    </Hierarchy>
+  </Dimension>
+  <Dimension type="StandardDimension" visible="true" highCardinality="false" name="Artikal">
+    <Hierarchy name="New Hierarchy 0" visible="true" hasAll="true" primaryKey="IdArt">
+      <Table name="artikal">
+      </Table>
+      <Level name="Naziv" visible="true" table="artikal" column="Naziv" nameColumn="Naziv" type="String" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+      </Level>
+      <Level name="Kategorija" visible="true" table="artikal" column="IdKat" nameColumn="IdKat" type="Integer" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+      </Level>
+    </Hierarchy>
+  </Dimension>
+  <Dimension type="StandardDimension" visible="true" name="Korisnik">
+    <Hierarchy name="New Hierarchy 0" visible="true" hasAll="true">
+      <Table name="korisnik" alias="">
+      </Table>
+      <Level name="IdKor" visible="true" table="korisnik" column="IdKor" nameColumn="IdKor" type="Integer" uniqueMembers="false" levelType="Regular" hideMemberIf="Never">
+      </Level>
+    </Hierarchy>
+  </Dimension>
+  <Cube name="Prodaja" visible="true" cache="true" enabled="true">
+    <Table name="prodaja">
+    </Table>
+    <DimensionUsage source="Kategorija" name="Kategorija" visible="true" foreignKey="IdKat" highCardinality="false">
+    </DimensionUsage>
+    <DimensionUsage source="Vreme" name="Vreme" visible="true" foreignKey="IdVre" highCardinality="false">
+    </DimensionUsage>
+    <DimensionUsage source="Pol" name="Pol" visible="true" foreignKey="IdPol" highCardinality="false">
+    </DimensionUsage>
+    <DimensionUsage source="Uzrast" name="Uzrast" visible="true" foreignKey="IdUzr" highCardinality="false">
+    </DimensionUsage>
+    <DimensionUsage source="MestoKupca" name="MestoKupca" visible="true" foreignKey="IdMesK" highCardinality="false">
+    </DimensionUsage>
+    <DimensionUsage source="MestoProdavca" name="MestoProdavca" visible="true" foreignKey="IdMesP" highCardinality="false">
+    </DimensionUsage>
+    <Measure name="BrojProdatih" column="BrojProdatih" datatype="Numeric" aggregator="sum" visible="true">
+    </Measure>
+    <Measure name="IznosProdatih" column="Iznos" datatype="Numeric" aggregator="sum" visible="true">
+    </Measure>
+  </Cube>
+  <Cube name="Recenzija" visible="true" cache="true" enabled="true">
+    <Table name="recenzija">
+    </Table>
+    <DimensionUsage source="Vreme" name="Vreme" visible="true" foreignKey="IdVre" highCardinality="false">
+    </DimensionUsage>
+    <DimensionUsage source="Artikal" name="Artikal" visible="true" foreignKey="IdArt" highCardinality="false">
+    </DimensionUsage>
+    <DimensionUsage source="Pol" name="Pol" visible="true" foreignKey="IdPol" highCardinality="false">
+    </DimensionUsage>
+    <DimensionUsage source="Uzrast" name="Uzrast" visible="true" foreignKey="IdUzr" highCardinality="false">
+    </DimensionUsage>
+    <DimensionUsage source="MestoKupca" name="MestoKupca" visible="true" foreignKey="IdMesK" highCardinality="false">
+    </DimensionUsage>
+    <DimensionUsage source="Korisnik" name="Korisnik" visible="true" foreignKey="IdKor" highCardinality="false">
+    </DimensionUsage>
+    <Measure name="BrojOcena" column="Ocena" aggregator="count" visible="true">
+    </Measure>
+    <Measure name="ProsekOcena" column="Ocena" aggregator="avg" visible="true">
+    </Measure>
+    <Measure name="MaksOcena" column="Ocena" aggregator="max" visible="true">
+    </Measure>
+    <Measure name="MinOcena" column="Ocena" aggregator="min" visible="true">
+    </Measure>
+  </Cube>
+</Schema>
